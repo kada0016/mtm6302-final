@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Campus Lost & Found - report, search and manage lost and found campus items.">
+  <title>Campus Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" data-view="home" aria-label="Campus Lost and Found home">
+        <span class="brand-mark" aria-hidden="true">⌕</span>
+        <span class="brand-text">
+          <strong>Campus Lost & Found</strong>
+          <small>Helping campus belongings get home</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home" type="button">Browse items</button>
+        <button class="nav-link report-nav" data-view="add" type="button">Report an item</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">CAMPUS LOST & FOUND</span>
+            <h1>Lost something?<br><em>Let's find it.</em></h1>
+            <p>Search the campus community's listings or report a lost or found item in just a few steps.</p>
+            <div class="hero-actions">
+              <button class="primary-button" data-view="add" type="button">Report an item <span>→</span></button>
+              <button class="text-button" data-scroll="listings" type="button">Browse listings ↓</button>
+            </div>
+          </div>
+
+          <div class="hero-image">
+            <img src="images/lost1.jpg" alt="Campus lost and found items">
+          </div>
+        </div>
+      </section>
+
+      <section class="container listings-section" id="listings">
+        <div class="section-intro">
+          <div>
+            <span class="eyebrow">THE COMMUNITY BOARD</span>
+            <h2>Recent listings</h2>
+          </div>
+          <span id="resultCount" class="result-count">0 items</span>
+        </div>
+
+        <section class="search-panel" aria-label="Search and filter listings">
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <label class="sr-only" for="searchInput">Search listings</label>
+            <input id="searchInput" type="search" placeholder="Search for an item, place, or keyword...">
+          </div>
+          <div class="filter-row">
+            <label>
+              <span class="sr-only">Status</span>
+              <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+                <option value="returned">Returned</option>
+              </select>
+            </label>
+            <label>
+              <span class="sr-only">Location</span>
+              <select id="locationFilter" aria-label="Filter by location">
+                <option value="all">All locations</option>
+              </select>
+            </label>
+            <label>
+              <span class="sr-only">Sort</span>
+              <select id="sortFilter" aria-label="Sort listings">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <div id="listingGrid" class="listing-grid"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">⌕</div>
+          <h3>No matching items</h3>
+          <p>Try another search or filter, or report a new item.</p>
+          <button class="secondary-button" data-view="add" type="button">Report an item</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="addView" class="view hidden">
+      <div class="container form-page">
+        <button class="back-link" data-view="home" type="button">← Back to listings</button>
+
+        <div class="form-intro">
+          <span class="eyebrow">MAKE A REPORT</span>
+          <h1>Tell the campus what happened.</h1>
+          <p>A clear description and location can make the difference between an item staying lost and getting back to
+            its owner.</p>
+        </div>
+
+        <form id="itemForm" class="item-form">
+          <div class="form-section-heading">
+            <span>01</span>
+            <div>
+              <h2>What are you reporting?</h2>
+              <p>Choose whether the item is lost or found.</p>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend class="sr-only">Item status</legend>
+            <div class="status-choice">
+              <label class="choice-card selected">
+                <input type="radio" name="status" value="lost" checked>
+                <span class="choice-icon">!</span>
+                <span><strong>Lost item</strong><small>I am looking for something I lost.</small></span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="status" value="found">
+                <span class="choice-icon">✓</span>
+                <span><strong>Found item</strong><small>I found something that belongs to someone.</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-section-heading">
+            <span>02</span>
+            <div>
+              <h2>Item details</h2>
+              <p>Give students enough information to recognize it.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              <span>Item name *</span>
+              <input name="name" required maxlength="80" placeholder="e.g. Black AirPods case">
+            </label>
+            <label>
+              <span>Location *</span>
+              <input name="location" required maxlength="80" placeholder="e.g. Library">
+            </label>
+            <label>
+              <span>Date *</span>
+              <input name="date" type="date" required>
+            </label>
+            <label>
+              <span>Upload Image <em>optional</em></span>
+              <input name="image" type="file" accept="image/*">
+            </label>
+          </div>
+
+          <label class="description-field">
+            <span>Description *</span>
+            <textarea name="description" required maxlength="500" rows="6"
+              placeholder="Colour, brand, identifying marks, where it was last seen, or anything else that could help..."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="secondary-button" type="button" data-view="home">Cancel</button>
+            <button class="primary-button" type="submit">Publish listing <span>→</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="detailView" class="view hidden">
+      <div class="container detail-page">
+        <button class="back-link" data-view="home" type="button">← Back to listings</button>
+        <div id="detailContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
